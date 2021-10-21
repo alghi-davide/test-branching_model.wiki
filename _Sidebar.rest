@@ -1,4 +1,4 @@
-Learn how to :ref:`link to a different section<Home>`.
+:ref:`Home`
 
 Introduction
 
