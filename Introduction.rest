@@ -1,3 +1,0 @@
-Cookie Consent Plus is a TYPO3 extension.
-
-Cookie Consent Plus adds some new features to Dirk Persky’s Cookie Consent extension (dp_cookieconsent: https://extensions.typo3.org/extension/dp_cookieconsent).
