@@ -1,15 +1,29 @@
 Introduction
+
 Overview
+
 Glossary
+
 References
+
 Requirements
+
 Domains
+
 Plugins
+
 Modules
+
 Flows
+
 Backend
+
 Frontend
+
 Development specifications
+
 Cookies statuses evaluation
+
 How DPCC works
+
 Cases
