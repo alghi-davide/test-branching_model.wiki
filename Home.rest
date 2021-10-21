@@ -5,11 +5,11 @@ TYPO3
 
 Cookie Consent Plus
 
-Development specifications
+**Development specifications**
 
 rev. 0
 
-***
+
 
 Penguinable
 
