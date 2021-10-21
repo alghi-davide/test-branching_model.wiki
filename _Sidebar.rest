@@ -1,5 +1,5 @@
 Home_.
-.. _Home:
+.. _Home: Home
 
 Introduction
 
