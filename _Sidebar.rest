@@ -1,5 +1,4 @@
-Home_.
-.. _Home: Home
+`Home<Home>`_
 
 Introduction
 
