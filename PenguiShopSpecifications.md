@@ -55,8 +55,10 @@ European Central Bank exchange rates:
 
 ## <span id="anchor-5"></span>Domains
 
-**Shop**: the eshop manages multiple shops. This domain contains all
-shops details.
+### Shop
+
+The eshop manages multiple shops. This domain contains all shops
+details.
 
 Attributes:
 
@@ -74,11 +76,13 @@ Attributes:
   - *email sender name*: the email sender name of the shop
   - *email signature*: the email signature of the shop
 
-**Currency**: the eshop supports multiple currencies. It requires to set
-the base currency; prices in other currencies will be calculated based
-on the exchange rate. If the base currency has to be changed, the new
-base prices (on base currency) will be calculated on current exchange
-rate of the old and new currencies.
+### Currency
+
+The eshop supports multiple currencies. It requires to set the base
+currency; prices in other currencies will be calculated based on the
+exchange rate. If the base currency has to be changed, the new base
+prices (on base currency) will be calculated on current exchange rate of
+the old and new currencies.
 
 Attributes:
 
@@ -99,9 +103,11 @@ To calculate USD to JPY rate:
 
 USD to JPY conversion rate = 132.19 / 1.1578 = 114.173432372
 
-**Customer**: includes (IRRE)
-TYPO3\\CMS\\Extbase\\Domain\\Model\\FrontendUser. This will be the shop
-customer, with all profile data. Used to login the shop.
+### Customer
+
+Includes (IRRE) TYPO3\\CMS\\Extbase\\Domain\\Model\\FrontendUser. This
+will be the shop customer, with all profile data. Used to login the
+shop.
 
 Attributes:
 
@@ -142,8 +148,10 @@ Attributes:
       - *randomized*: flag indicating user account is deleted and
         randomized
 
-**Address**: \[hidden table\] customer invoicing/delivery addresses.
-Address is only editable in the user profile.
+### Address
+
+\[hidden table\] Customer invoicing/delivery addresses. Address is only
+editable in the user profile.
 
 Attributes:
 
@@ -164,16 +172,20 @@ Attributes:
   - *interchange code*: interchange system cod for electronic invoicing
     (Austria, Denmark, Sweden, Lithuania, Italy, …) of the address
 
-**Warehouse**: the eshop manages multiple warehouse for every shop. This
-domain contains all warehouses details.
+### Warehouse
+
+The eshop manages multiple warehouse for every shop. This domain
+contains all warehouses details.
 
 Attributes:
 
   - *name*: the name of warehouse
   - *location*: the address of the warehouse
 
-**Category**: the products categories. Category can be assigned from the
-product or from the category itself.
+### Category
+
+The products categories. Category can be assigned from the product or
+from the category itself.
 
 Attributes:
 
@@ -186,7 +198,9 @@ Attributes:
   - image: a large image if the category
   - items: items list in the category
 
-**Product**: product/service/downloadable in the shop.
+### Product
+
+Product/service/downloadable in the shop.
 
 Attributes:
 
@@ -258,8 +272,10 @@ Attributes:
   - *customer groups*: frontend user groups to assign to the customer
     after purchase
 
-**ProductOption**: \[hidden table\] product/service/download option.
-ProductOption is only editable in the product.
+### ProductOption
+
+\[hidden table\] Product/service/download option. ProductOption is only
+editable in the product.
 
 Attributes:
 
@@ -271,24 +287,27 @@ Attributes:
       - *additional price*: the additional price of the option value
       - *base currency*: the base currency
 
-**Tax**: available taxes for product/service/download. Taxes are
-applied, to cart, only if the user is a customer, i.e. the user is
-logged in.
+### Tax
+
+Available taxes for product/service/download. Taxes are applied, to
+cart, only if the user is a customer, i.e. the user is logged in.
 
 Attributes:
 
   - *name*: the name of the tax
   - *rate*: the applied rate of the tax (decimal value)
 
-**Lineitem**: \[hidden table\] it’s a reference to a product. When a
-order/invoice is created, starting from cart/order, reference to
-products are created and related to the new order/invoice. This
-reference is the lineitem. The lineitem contains the reference (system
-id) of the product and, additionally, contains a copy of all product
-attributes: type, name, short description and so on. More, for each
-copied field, lineitem contains the same value but in the customer
-language. All of this is done to maintain all data information about
-purchasing and to store useful data for the future.
+### Lineitem
+
+\[hidden table\] It’s a reference to a product. When a order/invoice is
+created, starting from cart/order, reference to products are created and
+related to the new order/invoice. This reference is the lineitem. The
+lineitem contains the reference (system id) of the product and,
+additionally, contains a copy of all product attributes: type, name,
+short description and so on. More, for each copied field, lineitem
+contains the same value but in the customer language. All of this is
+done to maintain all data information about purchasing and to store
+useful data for the future.
 
 A single lineitem is related to an order (Order) or an invoice
 (Invoice). Lineitem (and LineitemOption) can be create in order or
@@ -369,13 +388,15 @@ Attributes:
   - *max downloads user overlay*: maximum number of times files can be
     downloaded (0 = infinite) in the customer language
 
-**LineitemOption**: \[hidden table\] it’s a reference to a product
-option (ProductOption). A single lineitem option is related to a
-lineitem (Lineitem). LineitemOption can be create in cart, order or
-invoice, but it is very complex and it requires advanced knowledge. For
-each lineitem option field there is a relative user\_overlay field where
-it will be saved the name/value in the customer language. The default
-name/value is about default language (English).
+**LineitemOption**
+
+\[hidden table\] It’s a reference to a product option (ProductOption). A
+single lineitem option is related to a lineitem (Lineitem).
+LineitemOption can be create in cart, order or invoice, but it is very
+complex and it requires advanced knowledge. For each lineitem option
+field there is a relative user\_overlay field where it will be saved the
+name/value in the customer language. The default name/value is about
+default language (English).
 
 Attributes:
 
@@ -390,28 +411,38 @@ Attributes:
   - *base currency*: the base currency on purchasing
   - *purchase currency*: the customer currency used on purchasing
 
-**LineitemTax**: 
+### LineitemTax
 
-**Cart**: the shop cart. Contains quantities, references to products and
-relative product options.
+….
 
-**DeliveryRules**: the rules about delivery products to customer. This
-domain defines rules to calculate delivery costs.
+### Cart
 
-**Order**: the shop order. Contains references (Lineitems) to products
-and relative product options (LineitemOption). Order record can be
-create by backend user, but it requires advanced knowledge. Order
-creation is delegated to the system.
+The shop cart. Contains quantities, references to products and relative
+product options.
 
-**Invoice**: the shop invoice. Contains references (Lineitems) to
-products and relative product options (LineitemOption). Invoice record
-can be create by backend user, but it requires advanced knowledge.
-Invoice creation is delegated to the system.
+### **DeliveryRules**
 
-**Payment**: the payments details about order purchase. Payment record
-can be create by backend user, but it requires advanced knowledge.
+The rules about delivery products to customer. This domain defines rules
+to calculate delivery costs.
 
-Stock
+### Order
+
+The shop order. Contains references (Lineitems) to products and relative
+product options (LineitemOption). Order record can be create by backend
+user, but it requires advanced knowledge. Order creation is delegated to
+the system.
+
+### Invoice
+
+The shop invoice. Contains references (Lineitems) to products and
+relative product options (LineitemOption). Invoice record can be create
+by backend user, but it requires advanced knowledge. Invoice creation is
+delegated to the system.
+
+### Payment
+
+The payments details about order purchase. Payment record can be create
+by backend user, but it requires advanced knowledge.
 
 ## <span id="anchor-6"></span>Plugins
 
