@@ -1,71 +1,17 @@
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
- 
-
 Pengui Shop
 
- 
-
-Development specification[s]{.T1}
+Development specifications
 
 rev. 0
 
 \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 
- 
-
 Penguinable
 
 Davide Alghi
 
- 
-
- 
-
- 
-
-Table of contents
-
-[Introduction](#__RefHeading___Toc322_3162574833)
-
-[Overview](#__RefHeading___Toc334_3162574833)
-
-[Glossary](#__RefHeading___Toc450_3162574833)
-
-[References](#__RefHeading___Toc452_3162574833)
-
-[Requirements](#__RefHeading___Toc454_3162574833)
-
-[Domains](#__RefHeading___Toc456_3162574833)
-
-[Plugins](#__RefHeading___Toc458_3162574833)
-
-[Modules](#__RefHeading___Toc460_3162574833)
-
-[Flows](#__RefHeading___Toc462_3162574833)
-
-[Development specifications](#__RefHeading___Toc464_3162574833)
-
- 
-
-[]{#a__Introduction}[]{#__RefHeading___Toc322_3162574833}Introduction {#introduction .P51}
-=====================================================================
+[]{#anchor}Introduction
+=======================
 
 Pengui Shop is a TYPO3 extension.
 
@@ -77,42 +23,31 @@ Pengui Shop provides all the most common and used elements and tools for
 an online sale: products and related options, taxation, delivery, orders
 and invoices management. A full cycle.
 
-[]{#a__Overview}[]{#__RefHeading___Toc334_3162574833}Overview {#overview .P51}
-=============================================================
+[]{#anchor-1}Overview
+=====================
 
 Pengui Shop extension provides frontend plugins for customer
 registration, categories/products navigation, products list, product
-details, cart, checkout [and payment]{.T38} [(Paypal)]{.T37}, customer
-profile, orders and invoices.
+details, cart, checkout and payment (Paypal), customer profile, orders
+and invoices.
 
-On the backend side, Pengui Shop provides some modules to [set available
-taxes to assign to products, to configure ]{.T36}[delivery]{.T104}[ cost
-based on regions, to manage products and relative options, to manage
-orders and invoices for single customer, to manage orders and invoices.
+On the backend side, Pengui Shop provides some modules to set available
+taxes to assign to products, to configure delivery cost based on
+regions, to manage products and relative options, to manage orders and
+invoices for single customer, to manage orders and invoices.
 Additionally a system settings area to define general behavior of the
-eshop: ]{.T36}[shop details, taxes and ]{.T38}[delivery]{.T104}[
-behavior, order and invoice numbering, customer account deletion
-(randomizing).]{.T38}
+eshop: shop details, taxes and delivery behavior, order and invoice
+numbering, customer account deletion (randomizing).
 
- 
+[]{#anchor-2}Glossary
+=====================
 
- 
+[]{#anchor-3}References
+=======================
 
-[]{#a__Glossary}[]{#__RefHeading___Toc450_3162574833}Glossary {#glossary .P51}
-=============================================================
-
- 
-
- 
-
-[]{#a__References}[]{#__RefHeading___Toc452_3162574833}References {#references .P51}
-=================================================================
-
-[Exchange ]{.T93}[rates of]{.T96}[ Banca d'Italia:]{.T93}
+Exchange rates of Banca d'Italia:
 
 <https://www.bancaditalia.it/compiti/operazioni-cambi/Nuove_Istruzioni_tecnico-operative.pdf>
-
- 
 
 European Central Bank exchange rates:
 
@@ -120,100 +55,43 @@ European Central Bank exchange rates:
 
 <https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml>
 
- 
+[]{#anchor-4}Requirements
+=========================
 
-[]{#a__Requirements}[]{#__RefHeading___Toc454_3162574833}Requirements {#requirements .P51}
-=====================================================================
+[]{#anchor-5}Domains
+--------------------
 
-[]{#a__Domains}[]{#__RefHeading___Toc456_3162574833}Domains {#domains .Heading_20_2}
------------------------------------------------------------
+**Shop**: the eshop manages multiple shops. This domain contains all
+shops details.
 
-[Shop]{.T6}: [the eshop]{.T54} manages multiple shops. This domain
-contains all shops details.
+Attributes:
 
-[A]{.T39}ttributes:
+-   *name*: the name of the shop
+-   *address*: street name and number of the shop
+-   *postcode*: postcode of the shop
+-   *city*: city of the shop
+-   state: state/province of the shop
+-   *country*: country of the shop
+-   *vat number*: the vat number of the shop
+-   *tax id number*: the tax identification number of the shop
+-   *sdi code*: the einvoicing identifier of the shop
+-   *base currency*: the base currency of the shop
+-   *email sender address*: the email sender address of the shop
+-   *email sender name*: the email sender name of the shop
+-   *email signature*: the email signature of the shop
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    name of the [shop]{.T88}[]{.odfLiEnd} 
+**Currency**: the eshop supports multiple currencies. It requires to set
+the base currency; prices in other currencies will be calculated based
+on the exchange rate. If the base currency has to be changed, the new
+base prices (on base currency) will be calculated on current exchange
+rate of the old and new currencies.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[address]{.T18}[:
-    street name and number of the ]{.T59}[shop]{.T88}[]{.odfLiEnd} 
+Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[postcode]{.T9}:
-    postcode of the [shop]{.T88}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[city]{.T9}:
-    city[ of the ]{.T59}[shop]{.T88}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}state:
-    state/province of the [shop]{.T88}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[country]{.T9}:
-    country of the [shop]{.T88}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[vat
-    number]{.T9}: the vat number of the [shop]{.T88}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[tax id
-    number]{.T17}[: the tax identification number of the
-    ]{.T89}shop[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[sdi
-    code]{.T19}[: the einvoicing identifier of the
-    shop]{.T90}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[base
-    currency]{.T9}: the base currency of the shop[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[email sender
-    address]{.T9}: the email sender address of the shop[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[email sender
-    name]{.T9}: the email sender name of the shop[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[email
-    sign]{.T9}[ature]{.T20}: the email sign[ature]{.T91} of the
-    shop[]{.odfLiEnd} 
-
- 
-
-[Currency]{.T6}: the eshop supports multiple currenc[ies. ]{.T86}[It
-requires to set the base currency; prices in other currencies will be
-calculated based on the exchange ]{.T87}[rate]{.T94}[. If the base
-currency ha]{.T87}[s]{.T92}[ to be changed, the new base prices (on base
-currency) will be calculated on current exchange ]{.T87}[rate]{.T95}[ of
-the old and new currencies.]{.T87}
-
-[A]{.T39}ttributes:
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    name of the currency[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[country]{.T9}:
-    the country name of the currency[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[iso code]{.T9}:
-    iso code of the currency[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[euro
-    rate]{.T9}: EURO exchange rate of the currency[]{.odfLiEnd} 
+-   *name*: the name of the currency
+-   *country*: the country name of the currency
+-   *iso code*: iso code of the currency
+-   *euro rate*: EURO exchange rate of the currency
 
 To calculate USD to JPY rate:
 
@@ -225,767 +103,330 @@ To calculate USD to JPY rate:
 
 ...
 
-USD [to ]{.T101}JPY [conversion rate ]{.T101}= 132.19 / 1.1578 =
-114.173432372
+USD to JPY conversion rate = 132.19 / 1.1578 = 114.173432372
 
- 
-
-[Customer]{.T6}: includes (IRRE)
-TYPO3\\CMS\\Extbase\\Domain\\Model\\FrontendUser. [This will be the shop
-customer, with all profile data. Used to login the shop.]{.T5}
-
-[A]{.T39}ttributes:
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[first
-    name]{.T9}: the first name of the customer[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[last
-    name]{.T9}: the last name of the customer[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[email]{.T9}:
-    the email address of the customer[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[business
-    type]{.T9}: [type of ]{.T32}business [relative to]{.T32} the
-    customer (B2B, B2C, B2G, C2C, C2B, G2G, G2C). [If the shop owner is
-    a company, business types available will be ]{.T32}B2B, B2C, B2G.
-    [If the shop owner is a private citizen, the business types
-    available will be ]{.T32}C2C, C2B, [lastly if the shop owner is a
-    public authority, ]{.T32}[the business types available will be
-    ]{.T33}G2G, G2C[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[feuser]{.T9}:
-    the relative frontend user -- IRRE (max 1)[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}username:
-        the customer username to eshop login[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}password:
-        the custome password to eshop login[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}groups:
-        groups to which the customer belongs by default[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[first
-        name]{.T9}: the first name of the customer[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[last
-        name]{.T9}: the last name of the customer[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[email]{.T9}:
-        the email address of the customer[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[a]{.T10}[ddresses]{.T9}:
-    invoicing/[delivery]{.T104} [addresses
-    ]{.T35}[(IRRE)]{.T102}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[acceptance]{.T9}:
-    data about privacy and terms acceptance. Plus account confirmation
-    and account deletion (data randomizing)[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[p]{.T23}[rivacy
-        ]{.T9}[p]{.T23}[olicy ]{.T9}[a]{.T23}[cceptance
-        ]{.T9}[d]{.T23}[ate]{.T9}: [the date customer has accepted the
-        privacy policy]{.T103}[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[t]{.T23}[erms
-        and ]{.T9}[c]{.T23}[onditions ]{.T9}[a]{.T23}[cceptance
-        ]{.T9}[d]{.T23}[at]{.T9}[e]{.T23}[: the date customer has
-        accepted the terms and conditions]{.T103}[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[confirmation
-        code]{.T9}: the unique code to confirm
-        registration[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[confirmed]{.T9}:
-        flag indicating registration confirmation[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[randomizing]{.T9}:
-        flag indicating randomize is in progress[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[randomized]{.T9}:
-        flag indicating user account is deleted and
-        randomized[]{.odfLiEnd} 
-
- 
-
-[Address]{.T6}: [\[hidden table\] ]{.T81}[customer
-invoicing/]{.T8}[delivery]{.T104}[ addresses. ]{.T8}[Address is
-]{.T58}[only ]{.T79}[editable in the user profile.]{.T58}
+**Customer**: includes (IRRE)
+TYPO3\\CMS\\Extbase\\Domain\\Model\\FrontendUser. This will be the shop
+customer, with all profile data. Used to login the shop.
 
 Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[type]{.T9}:
-    target of address, invoicing or [delivery]{.T104}[]{.odfLiEnd} 
+-   *first name*: the first name of the customer
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[default]{.T56}[:
-    is the default address (invoicing or ]{.T53}[delivery]{.T57}[) when
-    user will be going to create a new order. ]{.T53}[Only one default
-    address can be set for ]{.T55}[invoicing ]{.T53}[and for]{.T55}[
-    ]{.T53}[delivery]{.T57}[.]{.T53}[]{.odfLiEnd} 
+-   *last name*: the last name of the customer
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[first
-    name]{.T9}: the first name of address owner[]{.odfLiEnd} 
+-   *email*: the email address of the customer
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[last
-    name]{.T9}: the last name of address owner[]{.odfLiEnd} 
+-   *business type*: type of business relative to the customer (B2B,
+    B2C, B2G, C2C, C2B, G2G, G2C). If the shop owner is a company,
+    business types available will be B2B, B2C, B2G. If the shop owner is
+    a private citizen, the business types available will be C2C, C2B,
+    lastly if the shop owner is a public authority, the business types
+    available will be G2G, G2C
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[company]{.T9}:
-    the name of the company that owns the address[]{.odfLiEnd} 
+-   *feuser*: the relative frontend user -- IRRE (max 1)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[address]{.T9}:
-    street name and number of the address[]{.odfLiEnd} 
+    -   username: the customer username to eshop login
+    -   password: the custome password to eshop login
+    -   groups: groups to which the customer belongs by default
+    -   *first name*: the first name of the customer
+    -   *last name*: the last name of the customer
+    -   *email*: the email address of the customer
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[postcode]{.T9}:
-    postcode of the address[]{.odfLiEnd} 
+-   *addresses*: invoicing/delivery addresses (IRRE)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[city]{.T9}:
-    city[ of the address]{.T59}[]{.odfLiEnd} 
+-   *acceptance*: data about privacy and terms acceptance. Plus account
+    confirmation and account deletion (data randomizing)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}state:
-    state/province of the address[]{.odfLiEnd} 
+    -   *privacy policy acceptance date*: the date customer has accepted
+        the privacy policy
+    -   *terms and conditions acceptance date*: the date customer has
+        accepted the terms and conditions
+    -   *confirmation code*: the unique code to confirm registration
+    -   *confirmed*: flag indicating registration confirmation
+    -   *randomizing*: flag indicating randomize is in progress
+    -   *randomized*: flag indicating user account is deleted and
+        randomized
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[country]{.T9}:
-    country of the address[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[vat
-    number]{.T9}: the vat number of the address[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[tax id
-    number]{.T9}: the tax identification number of the
-    address[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[interchange
-    code]{.T9}: [interchange system cod ]{.T60}for [electronic
-    i]{.T60}nvoicing (Austria, Denmark, Sweden, Lithuania, Italy, ...)
-    [of]{.T62}[ the address]{.T61}[]{.odfLiEnd} 
-
- 
-
-[Warehouse]{.T6}: [the eshop]{.T52} manages multiple warehouse for every
-shop. This domain contains all warehouses details.
+**Address**: \[hidden table\] customer invoicing/delivery addresses.
+Address is only editable in the user profile.
 
 Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    name of warehouse[]{.odfLiEnd} 
+-   *type*: target of address, invoicing or delivery
+-   *default*: is the default address (invoicing or delivery) when user
+    will be going to create a new order. Only one default address can be
+    set for invoicing and for delivery.
+-   *first name*: the first name of address owner
+-   *last name*: the last name of address owner
+-   *company*: the name of the company that owns the address
+-   *address*: street name and number of the address
+-   *postcode*: postcode of the address
+-   *city*: city of the address
+-   state: state/province of the address
+-   *country*: country of the address
+-   *vat number*: the vat number of the address
+-   *tax id number*: the tax identification number of the address
+-   *interchange code*: interchange system cod for electronic invoicing
+    (Austria, Denmark, Sweden, Lithuania, Italy, ...) of the address
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[location]{.T9}:
-    the address of the warehouse[]{.odfLiEnd} 
-
- 
-
-[Category]{.T6}: the products categories. [Category can be assigned from
-the product or from the category itself.]{.T46}
-
-Attributes:
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}name: the name
-    of category[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}segment: the url
-    segment of [the ]{.T45}category[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}parent: the
-    parent category[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[description]{.T9}:
-    description of [the]{.T45} [category]{.T45}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[short
-    description]{.T9}: a short description of the
-    [category]{.T45}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}thumbnail: the
-    thumbnail of the category[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}image: a large
-    image if the category[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}items: items
-    list in the category[]{.odfLiEnd} 
-
- 
-
-[Product]{.T6}: product/service/downloadable in the shop.
-
-[A]{.T39}ttributes:
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[type]{.T9}:
-    physical, service, download[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}[:
-    the name of product]{.T26}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[segment]{.T9}:
-    the url segment of the product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[product
-    options]{.T9}: color, size and so on[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[description]{.T9}:
-    detailed description of [the]{.T45} product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[short
-    description]{.T9}: a short description of the product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[unit]{.T9}:
-    selling unit[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[sku]{.T9}: sku
-    code[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[ean-gs1]{.T9}:
-    ean code[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[code]{.T9}:
-    [internal]{.T68} product code[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[alternative
-    code]{.T9}: alternative internal[ product code]{.T69}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[price]{.T9}:
-    the product price[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[base
-    currency]{.T9}[: the base currency]{.T26}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[min
-    quantity]{.T9}: the minimum quantity in the cart[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[max
-    quantity]{.T9}: the maximum quantity in the cart[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[width]{.T13}: the [width]{.T70} of the product
-    package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[length]{.T13}: the [length]{.T70} of the product
-    package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[height]{.T13}: the [height]{.T70} of the product
-    package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[size
-    unit]{.T13}: [the size unit for the width, length and height]{.T70}
-    of the product package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[weight]{.T13}: the [weight ]{.T70}of the product
-    package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[weight
-    unit]{.T13}: the [weight unit for the weight ]{.T70}of the product
-    package[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[thumbnail]{.T9}:
-    the thumbnail of the product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[images]{.T9}:
-    the images of the product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[documents]{.T14}:
-    [the ]{.T71}product documentation (pdf, doc, xls and so
-    on)[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[downloads]{.T24}:
-    download files for download product ([digital]{.T85}
-    product)[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[max
-    downloads]{.T9}: maximum number of times files can be downloaded [(0
-    = infinite)]{.T72}[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[categories]{.T9}:
-    shop categories[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[links]{.T9}:
-    internal or external url about the product [(at
-    least 3)]{.T73}[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[link
-        label]{.T9}: the text of the link[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[link
-        url]{.T9}: the url of the link[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[taxes]{.T9}:
-    taxes applied to product[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}options: the
-    [product/service/download option]{.T74}s (IRRE)[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[customer
-    ]{.T12}[groups]{.T9}: frontend user groups to assign to the customer
-    after purchase[]{.odfLiEnd} 
-
- 
-
-[ProductOption]{.T6}:  [\[hidden table\] ]{.T81}product/service/download
-option. [ProductOption]{.T80}[ is ]{.T58}[only ]{.T79}[editable in the
-]{.T58}[product.]{.T80}
-
-[A]{.T39}ttributes:
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    option name (e.g. [size]{.T76})[]{.odfLiEnd} 
-
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}option values:
-    the available value for the option (IRRE)[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[value]{.T9}:
-        the [label]{.T75} of the option ([e.g. ]{.T40}small, medium,
-        large)[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[additional
-        price]{.T9}: the additional price [of the option
-        ]{.T77}[value]{.T78}[]{.odfLiEnd} 
-
-    -   [◦]{.Bullet_20_Symbols
-        style="display:block;float:left;min-width:0,635cm;"}[base
-        currency]{.T9}[: the base currency]{.T26}[]{.odfLiEnd} 
-
-[Tax]{.T6}: available tax[es]{.T41} for product/service/download. [Taxes
-are applied, to cart, only if the user is a customer, i.e. the user is
-logged in.]{.T43}
+**Warehouse**: the eshop manages multiple warehouse for every shop. This
+domain contains all warehouses details.
 
 Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    name of the tax[]{.odfLiEnd} 
+-   *name*: the name of warehouse
+-   *location*: the address of the warehouse
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[rate]{.T11}:
-    the applied rate of the tax (decimal value)[]{.odfLiEnd} 
-
- 
-
-[Lineitem]{.T6}: [\[hidden table\] ]{.T81}[it's a reference to ]{.T42}[a
-]{.T43}[product. ]{.T42}[When a order/invoice is created, starting from
-cart/order, reference to products are created and related to the new
-order/invoice. This reference is the lineitem. The lineitem contains the
-reference (system id) of the product and, additionally, contains a copy
-of all product attributes: type, name, short description and so on.
-More, for each copied field, lineitem contains the same value but in the
-customer language. All of this is done to maintain all data information
-about purchasing and to store useful data for the future.]{.T97}
-
-[A single]{.T43}[ lineitem is ]{.T42}[related to]{.T43}[ ]{.T42}[an
-]{.T43}[order ]{.T42}[(Order)]{.T43}[ ]{.T42}[or]{.T43}[ ]{.T42}[an
-]{.T43}[invoice ]{.T42}[(Invoice). ]{.T43}[Lineitem (and LineitemOption)
-can be create in order or invoice, but it is very complex and it
-requires advanced knowledge. ]{.T50}[Lineitem creation is delegated to
-the system. ]{.T63}[For each lineitem field there is a
-relat]{.T51}[ed]{.T63}[ useroverlay field: it will ]{.T51}[keep
-]{.T63}[the name/value in the customer language. The default name/value
-is about default language (English).]{.T51}
+**Category**: the products categories. Category can be assigned from the
+product or from the category itself.
 
 Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[product]{.T9}:
-    the referenced product[]{.odfLiEnd} 
+-   name: the name of category
+-   segment: the url segment of the category
+-   parent: the parent category
+-   *description*: description of the category
+-   *short description*: a short description of the category
+-   thumbnail: the thumbnail of the category
+-   image: a large image if the category
+-   items: items list in the category
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[quantity]{.T9}:
-    the quantity -- set in the cart [(decimal)]{.T83}[]{.odfLiEnd} 
+**Product**: product/service/downloadable in the shop.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[type]{.T9}:
-    physical, service, download[]{.odfLiEnd} 
+Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}:
-    [the name of product in the default language]{.T63}[]{.odfLiEnd} 
+-   *type*: physical, service, download
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name user
-    overlay]{.T9}: the name of product in the customer
-    language[]{.odfLiEnd} 
+-   *name*: the name of product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[description]{.T9}:
-    the description and details of product in the default
-    language[]{.odfLiEnd} 
+-   *segment*: the url segment of the product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[description
-    ]{.T9}[user overlay]{.T15}: the description and details of product
-    in the customer language[]{.odfLiEnd} 
+-   *product options*: color, size and so on
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[short
-    ]{.T15}[description]{.T9}: the [short ]{.T82}description of product
-    in the default language[]{.odfLiEnd} 
+-   *description*: detailed description of the product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[short
-    ]{.T15}[description ]{.T9}[user overlay]{.T15}: the [short
-    ]{.T82}description of product in the customer language[]{.odfLiEnd} 
+-   *short description*: a short description of the product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[selling
-    unit]{.T9}: the selling unit the product quantity in the default
-    language[]{.odfLiEnd} 
+-   *unit*: selling unit
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[selling unit
-    user overlay]{.T9}: the selling unit of the product quantity in the
-    customer language[]{.odfLiEnd} 
+-   *sku*: sku code
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[sku]{.T9}: sku
-    code of the product[]{.odfLiEnd} 
+-   *ean-gs1*: ean code
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[ean-gs1]{.T9}:
-    ean-gs1 code of the product[]{.odfLiEnd} 
+-   *code*: internal product code
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[code]{.T9}:
-    internal code of the product[]{.odfLiEnd} 
+-   *alternative code*: alternative internal product code
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[alternative
-    code]{.T9}: alternative [internal ]{.T64}code of the
-    product[]{.odfLiEnd} 
+-   *price*: the product price
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[price]{.T9}:
-    the product price[]{.odfLiEnd} 
+-   *base currency*: the base currency
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[base
-    currency]{.T9}[: the base currency on
-    purchasing]{.T26}[]{.odfLiEnd} 
+-   *min quantity*: the minimum quantity in the cart
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[purchase]{.T21}[
-    currency]{.T22}[: the customer currency ]{.T31}[used
-    ]{.T30}[on]{.T29}[ purchasing]{.T31} []{.odfLiEnd} 
+-   *max quantity*: the maximum quantity in the cart
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[min
-    quantity]{.T9}: the minimum quantity in the cart
-    [(decimal)]{.T83}[]{.odfLiEnd} 
+-   *package width*: the width of the product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[max
-    quantity]{.T9}: the maximum quantity in the cart
-    [(decimal)]{.T83}[]{.odfLiEnd} 
+-   *package length*: the length of the product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[width]{.T13}: the [width]{.T70} of the product package [in
-    the default language]{.T63}[]{.odfLiEnd} 
+-   *package height*: the height of the product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[width]{.T13}[ user overlay]{.T16}: the [width]{.T70} of the
-    product package [in the customer language]{.T63}[]{.odfLiEnd} 
+-   *size unit*: the size unit for the width, length and height of the
+    product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[length]{.T13}: the [length]{.T70} of the product package [in
-    the default language]{.T63}[]{.odfLiEnd} 
+-   *package weight*: the weight of the product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[length]{.T13}[ user overlay]{.T16}: the [length]{.T70} of the
-    product package [in the customer language]{.T63}[]{.odfLiEnd} 
+-   *weight unit*: the weight unit for the weight of the product package
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[height]{.T13}: the [height]{.T70} of the product package [in
-    the default language]{.T63}[]{.odfLiEnd} 
+-   *thumbnail*: the thumbnail of the product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[height]{.T13}[ user overlay]{.T16}: the [height]{.T70} of the
-    product package [in the customer language]{.T63}[]{.odfLiEnd} 
+-   *images*: the images of the product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[size
-    unit]{.T13}: [the size unit for the width, length and height]{.T70}
-    of the product package [in the default language]{.T63}[]{.odfLiEnd} 
+-   *documents*: the product documentation (pdf, doc, xls and so on)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[size
-    unit]{.T13}[ user overlay]{.T16}: [the size unit for the width,
-    length and height]{.T70} of the product package [in the customer
-    language]{.T63}[]{.odfLiEnd} 
+-   *downloads*: download files for download product (digital product)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[weight]{.T13}: the [weight ]{.T70}of the product package [in
-    the default language]{.T63}[]{.odfLiEnd} 
+-   *max downloads*: maximum number of times files can be downloaded (0
+    = infinite)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[package
-    ]{.T9}[weight]{.T13}[ user overlay]{.T16}: the [weight ]{.T70}of the
-    product package [in the customer language]{.T63}[]{.odfLiEnd} 
+-   *categories*: shop categories
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[weight
-    unit]{.T13}: the [weight unit for the weight ]{.T70}of the product
-    package [in the default language]{.T63}[]{.odfLiEnd} 
+-   *links*: internal or external url about the product (at least 3)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[weight
-    unit]{.T13}[ user overlay]{.T16}: the [weight unit for the weight
-    ]{.T70}of the product package [in the customer
-    language]{.T63}[]{.odfLiEnd} 
+    -   *link label*: the text of the link
+    -   *link url*: the url of the link
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[thumbnail]{.T9}:
-    the thumbnail of the product[ ]{.T84}[in the default
-    language]{.T63}[]{.odfLiEnd} 
+-   *taxes*: taxes applied to product
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[thumbnail]{.T9}[
-    user overlay]{.T16}: the thumbnail of the product[ ]{.T84}[in the
-    customer language]{.T63}[]{.odfLiEnd} 
+-   options: the product/service/download options (IRRE)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[images]{.T9}:
-    the images of the product[ ]{.T84}[in the default
-    language]{.T63}[]{.odfLiEnd} 
+-   *customer groups*: frontend user groups to assign to the customer
+    after purchase
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[images]{.T9}[
-    user overlay]{.T16}: the images of the product[ ]{.T84}[in the
-    customer language]{.T63}[]{.odfLiEnd} 
+**ProductOption**: \[hidden table\] product/service/download option.
+ProductOption is only editable in the product.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[documents]{.T14}:
-    [the ]{.T71}product documentation (pdf, doc, xls and so on) [in the
-    default language]{.T63}[]{.odfLiEnd} 
+Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[documents]{.T14}[
-    user overlay]{.T16}: [the ]{.T71}product documentation (pdf, doc,
-    xls and so on) [in the customer language]{.T63}[]{.odfLiEnd} 
+-   *name*: the option name (e.g. size)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[downloads]{.T24}:
-    download files for download product ([digital]{.T85} product)[
-    ]{.T84}[in the default language]{.T63}[]{.odfLiEnd} 
+-   option values: the available value for the option (IRRE)
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[downloads]{.T24}[
-    user overlay]{.T25}: download files for download product
-    ([digital]{.T85} product)[ ]{.T84}[in the customer
-    language]{.T63}[]{.odfLiEnd} 
+    -   *value*: the label of the option (e.g. small, medium, large)
+    -   *additional price*: the additional price of the option value
+    -   *base currency*: the base currency
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[max
-    downloads]{.T9}: maximum number of times files can be downloaded [(0
-    = infinite)]{.T72}[ ]{.T84}[in the default
-    language]{.T63}[]{.odfLiEnd} 
+**Tax**: available taxes for product/service/download. Taxes are
+applied, to cart, only if the user is a customer, i.e. the user is
+logged in.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[max
-    downloads]{.T9}[ user overlay]{.T16}: maximum number of times files
-    can be downloaded [(0 = infinite)]{.T72}[ ]{.T84}[in the customer
-    language]{.T63}[]{.odfLiEnd} 
+Attributes:
 
- 
+-   *name*: the name of the tax
+-   *rate*: the applied rate of the tax (decimal value)
 
-[LineitemOption]{.T6}: [\[hidden table\] ]{.T81}it's a reference to a
-product option (ProductOption). A single lineitem option is related to a
-lineitem (Lineitem). [LineitemOption can be create in cart, order or
+**Lineitem**: \[hidden table\] it's a reference to a product. When a
+order/invoice is created, starting from cart/order, reference to
+products are created and related to the new order/invoice. This
+reference is the lineitem. The lineitem contains the reference (system
+id) of the product and, additionally, contains a copy of all product
+attributes: type, name, short description and so on. More, for each
+copied field, lineitem contains the same value but in the customer
+language. All of this is done to maintain all data information about
+purchasing and to store useful data for the future.
+
+A single lineitem is related to an order (Order) or an invoice
+(Invoice). Lineitem (and LineitemOption) can be create in order or
 invoice, but it is very complex and it requires advanced knowledge.
-]{.T50}[For each lineitem option field there is a relative user\_overlay
-field where it will be saved the name/value in the customer language.
-The default name/value is about default language (English).]{.T51}
+Lineitem creation is delegated to the system. For each lineitem field
+there is a related useroverlay field: it will keep the name/value in the
+customer language. The default name/value is about default language
+(English).
 
 Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[option]{.T9}:
-    the referenced [product option ]{.T97}[record]{.T100}[]{.odfLiEnd} 
+-   *product*: the referenced product
+-   *quantity*: the quantity -- set in the cart (decimal)
+-   *type*: physical, service, download
+-   *name*: the name of product in the default language
+-   *name user overlay*: the name of product in the customer language
+-   *description*: the description and details of product in the default
+    language
+-   *description user overlay*: the description and details of product
+    in the customer language
+-   *short description*: the short description of product in the default
+    language
+-   *short description user overlay*: the short description of product
+    in the customer language
+-   *selling unit*: the selling unit the product quantity in the default
+    language
+-   *selling unit user overlay*: the selling unit of the product
+    quantity in the customer language
+-   *sku*: sku code of the product
+-   *ean-gs1*: ean-gs1 code of the product
+-   *code*: internal code of the product
+-   *alternative code*: alternative internal code of the product
+-   *price*: the product price
+-   *base currency*: the base currency on purchasing
+-   *purchase currency*: the customer currency used on purchasing
+-   *min quantity*: the minimum quantity in the cart (decimal)
+-   *max quantity*: the maximum quantity in the cart (decimal)
+-   *package width*: the width of the product package in the default
+    language
+-   *package width user overlay*: the width of the product package in
+    the customer language
+-   *package length*: the length of the product package in the default
+    language
+-   *package length user overlay*: the length of the product package in
+    the customer language
+-   *package height*: the height of the product package in the default
+    language
+-   *package height user overlay*: the height of the product package in
+    the customer language
+-   *size unit*: the size unit for the width, length and height of the
+    product package in the default language
+-   *size unit user overlay*: the size unit for the width, length and
+    height of the product package in the customer language
+-   *package weight*: the weight of the product package in the default
+    language
+-   *package weight user overlay*: the weight of the product package in
+    the customer language
+-   *weight unit*: the weight unit for the weight of the product package
+    in the default language
+-   *weight unit user overlay*: the weight unit for the weight of the
+    product package in the customer language
+-   *thumbnail*: the thumbnail of the product in the default language
+-   *thumbnail user overlay*: the thumbnail of the product in the
+    customer language
+-   *images*: the images of the product in the default language
+-   *images user overlay*: the images of the product in the customer
+    language
+-   *documents*: the product documentation (pdf, doc, xls and so on) in
+    the default language
+-   *documents user overlay*: the product documentation (pdf, doc, xls
+    and so on) in the customer language
+-   *downloads*: download files for download product (digital product)
+    in the default language
+-   *downloads user overlay*: download files for download product
+    (digital product) in the customer language
+-   *max downloads*: maximum number of times files can be downloaded (0
+    = infinite) in the default language
+-   *max downloads user overlay*: maximum number of times files can be
+    downloaded (0 = infinite) in the customer language
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name]{.T9}: the
-    name of the option [in the default language]{.T63}[]{.odfLiEnd} 
+**LineitemOption**: \[hidden table\] it's a reference to a product
+option (ProductOption). A single lineitem option is related to a
+lineitem (Lineitem). LineitemOption can be create in cart, order or
+invoice, but it is very complex and it requires advanced knowledge. For
+each lineitem option field there is a relative user\_overlay field where
+it will be saved the name/value in the customer language. The default
+name/value is about default language (English).
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[name
-    ]{.T9}[user overlay]{.T16}[: ]{.T27}[the name of the option
-    ]{.T28}[in the customer language]{.T27}[]{.odfLiEnd} 
+Attributes:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[o]{.T27}[ption
-    value: the referenced option value record]{.T26}[]{.odfLiEnd} 
+-   *option*: the referenced product option record
+-   *name*: the name of the option in the default language
+-   *name user overlay*: the name of the option in the customer language
+-   option value: the referenced option value record
+-   value: the value of the option value in the default language
+-   value *user overlay*: the value of the option in the customer
+    language
+-   *additional price*: the additional price of the option
+-   *base currency*: the base currency on purchasing
+-   *purchase currency*: the customer currency used on purchasing
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[value: the
-    value of the option value ]{.T26}[in the default
-    language]{.T27}[]{.odfLiEnd} 
+**LineitemTax**:
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[value
-     ]{.T26}[user overlay]{.T16}[: ]{.T27}[the value of the option
-    ]{.T26}[in the customer language]{.T27}[]{.odfLiEnd} 
+**Cart**: the shop cart. Contains quantities, references to products and
+relative product options.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[a]{.T16}[dditional
-    price]{.T9}[: the additional price of the
-    option]{.T26}[]{.odfLiEnd} 
+**DeliveryRules**: the rules about delivery products to customer. This
+domain defines rules to calculate delivery costs.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[base
-    currency]{.T9}[: the base currency on
-    purchasing]{.T26}[]{.odfLiEnd} 
+**Order**: the shop order. Contains references (Lineitems) to products
+and relative product options (LineitemOption). Order record can be
+create by backend user, but it requires advanced knowledge. Order
+creation is delegated to the system.
 
--   [•]{.Bullet_20_Symbols
-    style="display:block;float:left;min-width:0,635cm;"}[purchase]{.T21}[
-    currency]{.T9}[: the customer currency ]{.T26}[used
-    ]{.T30}[on]{.T29}[ purchasing]{.T26}[]{.odfLiEnd} 
+**Invoice**: the shop invoice. Contains references (Lineitems) to
+products and relative product options (LineitemOption). Invoice record
+can be create by backend user, but it requires advanced knowledge.
+Invoice creation is delegated to the system.
 
- 
-
- 
-
-[LineitemTax]{.T6}:
-
- 
-
-[Cart]{.T6}: [the ]{.T43}shop cart. Contains [quantities,
-]{.T98}references to products and relative [product ]{.T44}options.
-
- 
-
-[Delivery]{.T7}[Rules]{.T6}: the rules [about ]{.T105}[delivery
-]{.T104}[products to customer]{.T105}. [This domain defines rules to
-calculate ]{.T67}[delivery]{.T104}[ costs.]{.T67}
-
- 
-
-[Order]{.T6}: [the ]{.T43}shop order. Contains references
-[(]{.T42}[L]{.T44}[ineitems)]{.T42} to products and relative [product
-]{.T44}options [(L]{.T44}[ineitem]{.T42}[Option)]{.T44}. [Order]{.T49}[
-record can be create by backend user, but it requires advanced
-knowledge.  ]{.T48}[Order]{.T99}[ creation is delegated to the
-system.]{.T63}
-
- 
-
-[Invoice]{.T6}: [the ]{.T43}shop invoice. Contains references
-[(]{.T42}[L]{.T44}[ineitems)]{.T42} to products and relative [product
-]{.T44}options [(L]{.T44}[ineitem]{.T42}[Option)]{.T44}.
-[Invoice]{.T49}[ record can be create by backend user, but it requires
-advanced knowledge.  ]{.T48}[Invoice]{.T99}[ creation is delegated to
-the system.]{.T63}
-
- 
-
-[Payment]{.T6}: the payments details about [order ]{.T47}purchase.
-[Payment record can be create by backend user, but it requires advanced
-knowledge.]{.T48}
-
- 
+**Payment**: the payments details about order purchase. Payment record
+can be create by backend user, but it requires advanced knowledge.
 
 Stock
 
-[]{#a__Plugins}[]{#__RefHeading___Toc458_3162574833}Plugins {#plugins .Heading_20_2}
------------------------------------------------------------
+[]{#anchor-6}Plugins
+--------------------
 
- 
+[]{#anchor-7}Modules
+--------------------
 
-[]{#a__Modules}[]{#__RefHeading___Toc460_3162574833}Modules {#modules .Heading_20_2}
------------------------------------------------------------
+[]{#anchor-8}Flows
+------------------
 
- 
-
-[]{#a__Flows}[]{#__RefHeading___Toc462_3162574833}Flows {#flows .Heading_20_2}
--------------------------------------------------------
-
- 
-
- 
-
-[]{#a__Development_specifications}[]{#__RefHeading___Toc464_3162574833}Development specifications {#development-specifications .P51}
-=================================================================================================
+[]{#anchor-9}Development specifications
+=======================================
