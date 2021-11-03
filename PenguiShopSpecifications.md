@@ -39,6 +39,14 @@ numbering, customer account deletion (randomizing).
 
 # <span id="anchor-2"></span>Glossary
 
+psd: product / service / downloadable
+
+phypro: physical product
+
+sepro: service product
+
+dopro: downloadable product
+
 # <span id="anchor-3"></span>References
 
 Exchange rates of Banca d’Italia:
@@ -55,7 +63,7 @@ European Central Bank exchange rates:
 
 ## <span id="anchor-5"></span>Domains
 
-### Shop
+### <span id="anchor-6"></span>Shop
 
 The eshop manages multiple shops. This domain contains all shops
 details.
@@ -76,7 +84,7 @@ Attributes:
   - *email sender name*: the email sender name of the shop
   - *email signature*: the email signature of the shop
 
-### Currency
+### <span id="anchor-7"></span>Currency
 
 The eshop supports multiple currencies. It requires to set the base
 currency; prices in other currencies will be calculated based on the
@@ -90,6 +98,8 @@ Attributes:
   - *country*: the country name of the currency
   - *iso code*: iso code of the currency
   - *euro rate*: EURO exchange rate of the currency
+  - *base currency rate*: NOT-EURO exchange rate of the currency – used
+    to insert manually the exchange rate respect the base currency
 
 To calculate USD to JPY rate:
 
@@ -101,9 +111,10 @@ To calculate USD to JPY rate:
 
 …
 
-USD to JPY conversion rate = 132.19 / 1.1578 = 114.173432372
+USD to JPY conversion rate = JPYrate / USDrate = 132.19 / 1.1578 =
+114.173432372
 
-### Customer
+### <span id="anchor-8"></span>Customer
 
 Includes (IRRE) TYPO3\\CMS\\Extbase\\Domain\\Model\\FrontendUser. This
 will be the shop customer, with all profile data. Used to login the
@@ -126,12 +137,13 @@ Attributes:
 
   - *feuser*: the relative frontend user – IRRE (max 1)
     
-      - username: the customer username to eshop login
-      - password: the custome password to eshop login
-      - groups: groups to which the customer belongs by default
-      - *first name*: the first name of the customer
-      - *last name*: the last name of the customer
-      - *email*: the email address of the customer
+      - *username*: the customer username to eshop login
+      - *password*: the customer password to eshop login
+      - *groups*: groups to which the customer belongs by default after
+        account confirmation (set in Settings)
+      - *first name*: the first name of the customer - same as parent
+      - *last name*: the last name of the customer - same as parent
+      - *email*: the email address of the customer - same as parent
 
   - *addresses*: invoicing/delivery addresses (IRRE)
 
@@ -143,12 +155,12 @@ Attributes:
       - *terms and conditions acceptance date*: the date customer has
         accepted the terms and conditions
       - *confirmation code*: the unique code to confirm registration
-      - *confirmed*: flag indicating registration confirmation
-      - *randomizing*: flag indicating randomize is in progress
+      - *confirmed*: flag indicating account confirmation
+      - *randomizing*: flag indicating account randomize is in progress
       - *randomized*: flag indicating user account is deleted and
         randomized
 
-### Address
+### <span id="anchor-9"></span>Address
 
 \[hidden table\] Customer invoicing/delivery addresses. Address is only
 editable in the user profile.
@@ -168,11 +180,12 @@ Attributes:
   - state: state/province of the address
   - *country*: country of the address
   - *vat number*: the vat number of the address
-  - *tax id number*: the tax identification number of the address
-  - *interchange code*: interchange system cod for electronic invoicing
+  - *tax identification number*: the tax identification number of the
+    address
+  - *interchange code*: interchange system code for electronic invoicing
     (Austria, Denmark, Sweden, Lithuania, Italy, …) of the address
 
-### Warehouse
+### <span id="anchor-10"></span>Warehouse
 
 The eshop manages multiple warehouse for every shop. This domain
 contains all warehouses details.
@@ -182,39 +195,40 @@ Attributes:
   - *name*: the name of warehouse
   - *location*: the address of the warehouse
 
-### Category
+### <span id="anchor-11"></span>Category
 
-The products categories. Category can be assigned from the product or
-from the category itself.
+The products categories. Category can be assigned in the product or in
+the category itself.
 
 Attributes:
 
-  - name: the name of category
-  - segment: the url segment of the category
-  - parent: the parent category
+  - *name*: the name of category
+  - *segment*: the url segment of the category
+  - *parent*: the parent category
   - *description*: description of the category
   - *short description*: a short description of the category
-  - thumbnail: the thumbnail of the category
-  - image: a large image if the category
-  - items: items list in the category
+  - *thumbnail*: the thumbnail of the category
+  - *image*: a large image of the category
+  - *small image*: the category image
+  - *items*: items list in the category
 
-### Product
+### <span id="anchor-12"></span>Product
 
-Product/service/downloadable in the shop.
+Products/services/downloadables (psd) in the shop.
 
 Attributes:
 
   - *type*: physical, service, download
 
-  - *name*: the name of product
+  - *name*: the name of psd
 
-  - *segment*: the url segment of the product
+  - *segment*: the url segment of the psd
 
-  - *product options*: color, size and so on
+  - *product options*: the options of the psd - color, size and so on
 
-  - *description*: detailed description of the product
+  - *description*: detailed description of the psd
 
-  - *short description*: a short description of the product
+  - *short description*: a short description of the psd
 
   - *unit*: selling unit
 
@@ -222,11 +236,11 @@ Attributes:
 
   - *ean-gs1*: ean code
 
-  - *code*: internal product code
+  - *code*: internal psd code
 
-  - *alternative code*: alternative internal product code
+  - *alternative code*: alternative internal psd code
 
-  - *price*: the product price
+  - *price*: the psd price
 
   - *base currency*: the base currency
 
@@ -234,169 +248,177 @@ Attributes:
 
   - *max quantity*: the maximum quantity in the cart
 
-  - *package width*: the width of the product package
+  - *package width*: the width of the phypro package
 
-  - *package length*: the length of the product package
+  - *package length*: the length of the phypro package
 
-  - *package height*: the height of the product package
+  - *package height*: the height of the phypro package
 
   - *size unit*: the size unit for the width, length and height of the
-    product package
+    phypro package
 
-  - *package weight*: the weight of the product package
+  - *package weight*: the weight of the phypro package
 
-  - *weight unit*: the weight unit for the weight of the product package
+  - *weight unit*: the weight unit for the weight of the phypro package
 
-  - *thumbnail*: the thumbnail of the product
+  - *thumbnail*: the thumbnail of the psd
 
-  - *images*: the images of the product
+  - *images*: the images of the psd
 
-  - *documents*: the product documentation (pdf, doc, xls and so on)
+  - *documents*: the psd documentation (pdf, doc, xls and so on)
 
-  - *downloads*: download files for download product (digital product)
+  - *downloads*: download files for dopro (digital product)
 
   - *max downloads*: maximum number of times files can be downloaded (0
     = infinite)
 
-  - *categories*: shop categories
+  - *categories*: the categories to which the psd belongs
 
-  - *links*: internal or external url about the product (at least 3)
+  - *links*: internal or external url about the psd (at least 3)
     
       - *link label*: the text of the link
       - *link url*: the url of the link
 
-  - *taxes*: taxes applied to product
+  - *taxes*: taxes applied to psd
 
-  - options: the product/service/download options (IRRE)
+  - *options*: the psd options (IRRE)
 
   - *customer groups*: frontend user groups to assign to the customer
     after purchase
 
-### ProductOption
+### <span id="anchor-13"></span>ProductOption
 
-\[hidden table\] Product/service/download option. ProductOption is only
-editable in the product.
+\[hidden table\] The psd option. ProductOption is only editable in the
+Product record.
 
 Attributes:
 
   - *name*: the option name (e.g. size)
 
-  - option values: the available value for the option (IRRE)
+  - *option values*: the available values for the option (IRRE)
     
       - *value*: the label of the option (e.g. small, medium, large)
       - *additional price*: the additional price of the option value
       - *base currency*: the base currency
 
-### Tax
+### <span id="anchor-14"></span>Tax
 
-Available taxes for product/service/download. Taxes are applied, to
-cart, only if the user is a customer, i.e. the user is logged in.
+Available taxes for psd. Taxes are applied, to cart, only if the user is
+a customer, i.e. the user is logged in.
 
 Attributes:
 
   - *name*: the name of the tax
   - *rate*: the applied rate of the tax (decimal value)
 
-### Lineitem
+### <span id="anchor-15"></span>ProductLineitem
 
-\[hidden table\] It’s a reference to a product. When a order/invoice is
-created, starting from cart/order, reference to products are created and
-related to the new order/invoice. This reference is the lineitem. The
-lineitem contains the reference (system id) of the product and,
-additionally, contains a copy of all product attributes: type, name,
-short description and so on. More, for each copied field, lineitem
-contains the same value but in the customer language. All of this is
-done to maintain all data information about purchasing and to store
-useful data for the future.
+\[hidden table\] It’s a reference to a psd. When a order/invoice is
+created, starting from cart/order, references to psd are created and
+attached to the new order/invoice. These references are the
+psd-lineitems.
 
-A single lineitem is related to an order (Order) or an invoice
-(Invoice). Lineitem (and LineitemOption) can be create in order or
-invoice, but it is very complex and it requires advanced knowledge.
-Lineitem creation is delegated to the system. For each lineitem field
-there is a related useroverlay field: it will keep the name/value in the
-customer language. The default name/value is about default language
-(English).
+The psd-lineitem contains the reference (system id) of the psd and,
+additionally, contains a copy of all psd attributes: type, name, short
+description and so on. For each attribute-copy, psd-lineitem contains
+the same value but in the customer language:
+attribute-copy-user-overlay.
+
+All of this is done to maintain all data information about purchasing
+and to store useful data for the future: default language data is for
+backend management, whilst user-overlay data is for customer browsing.
+
+A single psd-lineitem is related to an order (Order) or an invoice
+(Invoice). Psd-lineitem can be create, manually, into order or invoice,
+but it is very complex and it requires advanced knowledge. Psd-lineitem
+creation is delegated to the system.
+
+For each psd-lineitem field, there is a related user-overlay field: it
+will keep the name/value in the customer language. The default
+name/value is about the site default language.
 
 Attributes:
 
   - *product*: the referenced product
-  - *quantity*: the quantity – set in the cart (decimal)
+  - *quantity*: the quantity – from the cart (decimal)
   - *type*: physical, service, download
-  - *name*: the name of product in the default language
-  - *name user overlay*: the name of product in the customer language
-  - *description*: the description and details of product in the default
+  - *name*: the name of the psd in the default language
+  - *name user overlay*: the name of the psd in the customer language
+  - *description*: the description and details of the psd in the default
     language
-  - *description user overlay*: the description and details of product
+  - *description user overlay*: the description and details of the psd
     in the customer language
-  - *short description*: the short description of product in the default
+  - *short description*: the short description of the psd in the default
     language
-  - *short description user overlay*: the short description of product
+  - *short description user overlay*: the short description of the psd
     in the customer language
-  - *selling unit*: the selling unit the product quantity in the default
+  - *selling unit*: the selling unit of the psd quantity in the default
     language
-  - *selling unit user overlay*: the selling unit of the product
-    quantity in the customer language
-  - *sku*: sku code of the product
-  - *ean-gs1*: ean-gs1 code of the product
-  - *code*: internal code of the product
-  - *alternative code*: alternative internal code of the product
-  - *price*: the product price
+  - *selling unit user overlay*: the selling unit of the psd quantity in
+    the customer language
+  - *sku*: sku code of the psd
+  - *ean-gs1*: ean-gs1 code of the psd
+  - *code*: internal code of the psd
+  - *alternative code*: alternative internal code of the psd
+  - *price*: the psd price
   - *base currency*: the base currency on purchasing
   - *purchase currency*: the customer currency used on purchasing 
   - *min quantity*: the minimum quantity in the cart (decimal)
   - *max quantity*: the maximum quantity in the cart (decimal)
-  - *package width*: the width of the product package in the default
+  - *package width*: the width of the phypro package in the default
     language
-  - *package width user overlay*: the width of the product package in
+  - *package width user overlay*: the width of the phypro package in the
+    customer language
+  - *package length*: the length of the phypro package in the default
+    language
+  - *package length user overlay*: the length of the phypro package in
     the customer language
-  - *package length*: the length of the product package in the default
+  - *package height*: the height of the phypro package in the default
     language
-  - *package length user overlay*: the length of the product package in
-    the customer language
-  - *package height*: the height of the product package in the default
-    language
-  - *package height user overlay*: the height of the product package in
+  - *package height user overlay*: the height of the phypro package in
     the customer language
   - *size unit*: the size unit for the width, length and height of the
-    product package in the default language
+    phypro package in the default language
   - *size unit user overlay*: the size unit for the width, length and
-    height of the product package in the customer language
-  - *package weight*: the weight of the product package in the default
+    height of the phypro package in the customer language
+  - *package weight*: the weight of the phypro package in the default
     language
-  - *package weight user overlay*: the weight of the product package in
+  - *package weight user overlay*: the weight of the phypro package in
     the customer language
-  - *weight unit*: the weight unit for the weight of the product package
+  - *weight unit*: the weight unit for the weight of the phypro package
     in the default language
   - *weight unit user overlay*: the weight unit for the weight of the
-    product package in the customer language
-  - *thumbnail*: the thumbnail of the product in the default language
-  - *thumbnail user overlay*: the thumbnail of the product in the
-    customer language
-  - *images*: the images of the product in the default language
-  - *images user overlay*: the images of the product in the customer
+    phypro package in the customer language
+  - *thumbnail*: the thumbnail of the psd in the default language
+  - *thumbnail user overlay*: the thumbnail of the psd in the customer
     language
-  - *documents*: the product documentation (pdf, doc, xls and so on) in
-    the default language
-  - *documents user overlay*: the product documentation (pdf, doc, xls
-    and so on) in the customer language
-  - *downloads*: download files for download product (digital product)
-    in the default language
-  - *downloads user overlay*: download files for download product
-    (digital product) in the customer language
-  - *max downloads*: maximum number of times files can be downloaded (0
-    = infinite) in the default language
-  - *max downloads user overlay*: maximum number of times files can be
-    downloaded (0 = infinite) in the customer language
+  - *images*: the images of the psd in the default language
+  - *images user overlay*: the images of the psd in the customer
+    language
+  - *documents*: the psd documentation (pdf, doc, xls and so on) in the
+    default language
+  - *documents user overlay*: the psd documentation (pdf, doc, xls and
+    so on) in the customer language
+  - *downloads*: download files for dopro in the default language
+  - *downloads user overlay*: download files for dopro in the customer
+    language
+  - *max downloads*: maximum number of times, dopro files can be
+    downloaded (0 = infinite) in the default language
+  - *max downloads user overlay*: maximum number of times, dopro files
+    can be downloaded (0 = infinite) in the customer language
 
-**LineitemOption**
+### <span id="anchor-16"></span>ProductOptionLineitem
 
-\[hidden table\] It’s a reference to a product option (ProductOption). A
-single lineitem option is related to a lineitem (Lineitem).
-LineitemOption can be create in cart, order or invoice, but it is very
-complex and it requires advanced knowledge. For each lineitem option
-field there is a relative user\_overlay field where it will be saved the
-name/value in the customer language. The default name/value is about
-default language (English).
+\[hidden table\] It’s a reference to a psd option (ProductOption). A
+single psd-option-lineitem is related to a lineitem (ProductLineitem).
+The ProductOptionLineitem can be create in the cart, order or invoice
+record, but it is very complex and it requires advanced knowledge.
+
+Psd-option-lineitem creation is delegated to the system
+
+For each psd-option-lineitem field there is a relative user-overlay
+field where it will be saved the name/value in the customer language.
+The default name/value is about the site default language.
 
 Attributes:
 
@@ -411,43 +433,43 @@ Attributes:
   - *base currency*: the base currency on purchasing
   - *purchase currency*: the customer currency used on purchasing
 
-### LineitemTax
+### <span id="anchor-17"></span>LineitemTax
 
 ….
 
-### Cart
+### <span id="anchor-18"></span>Cart
 
 The shop cart. Contains quantities, references to products and relative
 product options.
 
-### **DeliveryRules**
+### <span id="anchor-19"></span>**DeliveryRules**
 
 The rules about delivery products to customer. This domain defines rules
 to calculate delivery costs.
 
-### Order
+### <span id="anchor-20"></span>Order
 
 The shop order. Contains references (Lineitems) to products and relative
 product options (LineitemOption). Order record can be create by backend
 user, but it requires advanced knowledge. Order creation is delegated to
 the system.
 
-### Invoice
+### <span id="anchor-21"></span>Invoice
 
 The shop invoice. Contains references (Lineitems) to products and
 relative product options (LineitemOption). Invoice record can be create
 by backend user, but it requires advanced knowledge. Invoice creation is
 delegated to the system.
 
-### Payment
+### <span id="anchor-22"></span>Payment
 
 The payments details about order purchase. Payment record can be create
 by backend user, but it requires advanced knowledge.
 
-## <span id="anchor-6"></span>Plugins
+## <span id="anchor-23"></span>Plugins
 
-## <span id="anchor-7"></span>Modules
+## <span id="anchor-24"></span>Modules
 
-## <span id="anchor-8"></span>Flows
+## <span id="anchor-25"></span>Flows
 
-# <span id="anchor-9"></span>Development specifications
+# <span id="anchor-26"></span>Development specifications
