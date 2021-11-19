@@ -75,17 +75,22 @@ Attributes:
 
   - *name*: the name of the shop
   - *address*: street name and number of the shop
-  - *postcode*: postcode of the shop
   - *city*: city of the shop
-  - state: state/province of the shop
+  - *postcode*: postcode of the shop
+  - *state*: state/province of the shop
   - *country*: country of the shop
   - *vat number*: the vat number of the shop
   - *tax id number*: the tax identification number of the shop
-  - *sdi code*: the einvoicing identifier of the shop
+  - *sdi code*: the electronic invoicing identifier of the shop
   - *base currency*: the base currency of the shop
   - *email sender address*: the email sender address of the shop
   - *email sender name*: the email sender name of the shop
   - *email signature*: the email signature of the shop
+  - *terms and conditions page*: the terms and conditions details page
+  - *privacy policy page*: the privacy policy details page
+  - *default logo*: a medium size logo
+  - *small logo*: a small size logo
+  - *large logo*: a large size logo
 
 ### <span id="anchor-7"></span>Currency
 
@@ -95,15 +100,25 @@ exchange rate. If the base currency has to be changed, the new base
 prices (on base currency) will be calculated on current exchange rate of
 the old and new currencies.
 
+In Shop row it is set the base currency. In Currency domain they are set
+all currencies available in the shop (Currency row). If currency
+exchange conversion rate automatic update is enabled, periodically
+(Scheduler) currency exchange rates (EURO-relates) are updated (from
+European Central Bank) in “*euro rate”* field. If currency exchange rate
+automatic update is disabled, admin can set manually the exchange rates
+respect (directly) the shop base currency (not respect the EURO) in
+“*base currency rate”* field.
+
 Attributes:
 
-  - *shop*: the shop it belongs to
-  - *name*: the name of the currency
-  - *country*: the country name of the currency
-  - *iso code*: iso code of the currency
-  - *euro rate*: EURO exchange rate of the currency
-  - *base currency rate*: NOT-EURO exchange rate of the currency – used
-    to insert manually the exchange rate respect the base currency
+  - *shop*: the shop it belongs to (uid from Shop domain)
+  - *currency*: the referenced currency (uid from
+    tx\_penguishop\_domain\_model\_currency static table)
+  - *euro exchange rate*: EURO exchange rate of the currency – for
+    automatic updating
+  - *base currency exchange rate*: NOT-EURO exchange rate of the
+    currency – used to insert manually the exchange rate respect the
+    base currency – for manual settting
 
 To calculate USD to JPY rate:
 
@@ -1184,10 +1199,350 @@ useful to change some data in exceptional cases.
 
 ![](./media/Pictures/100002010000031A00000634F9B93921CED0CC56.png)
 
-# <span id="anchor-68"></span>Development specifications
+## <span id="anchor-68"></span>Static tables
+
+Some static tables are required.
+
+tx\_penguishop\_domain\_model\_countries and
+tx\_penguishop\_domain\_model\_currencies.
+
+Country table data:
+
+  - *iso\_code\_2*: the country ISO code 2 chars
+  - *iso\_code\_3*: the country ISO code 3 chars
+  - *iso\_number*: the country ISO identification number
+  - *name\_en*: the country name in English language
+  - *name\_it*: the country name in Italian language
+  - *name\_de*: the country name in German language
+  - *name\_fr*: the country name in French language
+  - *name\_es*: the country name in Spanish language
+  - *name\_da: *the country name in Danish language
+  - *name\_nl: *the country name in Dutch language
+  - *name\_no*: the country name in Norwegian language
+  - *name\_sv: *the country name in Swedish language
+  - *name\_ua*: the country name in Ukrainian language
+  - *name\_ru*: the country name in Russian language
+  - *name\_sk*: the country name in Slovak language
+  - *name\_cz*: the country name in Czech language
+  - *name\_ro*: the country name in Romanian language
+  - *name\_tr*: the country name in Turkish language
+  - *name\_pl*: the country name in Polish language
+  - *name\_zh*: the country name in Chinese language
+  - *name\_pt*: the country name in Portuguese language
+  - *name\_bg*: the country name in Bulgarian language
+  - *name\_hu*: the country name in Hungarian language
+  - *name\_hr*: the country name in Croatian language
+  - *name\_th*: the country name in Thai language
+  - *name\_ar*: the country name in Arabic language
+  - *name\_sr*: the country name in Serbian language
+  - *name\_id*: the country name in Indonesian language
+  - *name\_ko*: the country name in Korean language
+  - *name\_ja*: the country name in Japanese language
+  - *name\_fa*: the country name in Farsi language
+  - *name\_ptbr*: the country name in Brazilian Portuguese language
+  - *name\_gl*: the country name in Greenlandic language
+  - *name\_ga*: the country name in Galician language
+
+Currency table data:
+
+  - iso\_code\_3: the currency ISO code 3 chars
+  - iso\_number: the currency ISO identification number
+  - symbol: the currency symbol
+  - position: the currency symbol position (l,r)
+  - decimal point: char used as decimal separator
+  - thousands point: char used as thousands separator
+  - *name\_en*: the currency name in English language
+  - *name\_it*: the currency name in Italian language
+  - *name\_de*: the currency name in German language
+  - *name\_fr*: the currency name in French language
+  - *name\_es*: the currency name in Spanish language
+  - *name\_da: *the currency name in Danish language
+  - *name\_nl: *the currency name in Dutch language
+  - *name\_no*: the currency name in Norwegian language
+  - *name\_sv: *the currency name in Swedish language
+  - *name\_ua*: the currency name in Ukrainian language
+  - *name\_ru*: the currency name in Russian language
+  - *name\_sk*: the currency name in Slovak language
+  - *name\_cz*: the currency name in Czech language
+  - *name\_ro*: the currency name in Romanian language
+  - *name\_tr*: the currency name in Turkish language
+  - *name\_pl*: the currency name in Polish language
+  - *name\_zh*: the currency name in Chinese language
+  - *name\_pt*: the currency name in Portuguese language
+  - *name\_bg*: the currency name in Bulgarian language
+  - *name\_hu*: the currency name in Hungarian language
+  - *name\_hr*: the currency name in Croatian language
+  - *name\_th*: the currency name in Thai language
+  - *name\_ar*: the currency name in Arabic language
+  - *name\_sr*: the currency name in Serbian language
+  - *name\_id*: the currency name in Indonesian language
+  - *name\_ko*: the currency name in Korean language
+  - *name\_ja*: the currency name in Japanese language
+  - *name\_fa*: the currency name in Farsi language
+  - *name\_ptbr*: the currency name in Brazilian Portuguese language
+  - *name\_gl*: the currency name in Greenlandic language
+  - *name\_ga*: the currency name in Galician language
+
+# <span id="anchor-69"></span>Development specifications
 
 A backend function (viewHelper) is required to list records as filter
 result – a new class extending
 TYPO3\\CMS\\Recordlist\\RecordList\\DatabaseRecordList class.
 
 The new backend function accepts advanced filtering.
+
+## <span id="anchor-70"></span>Domains
+
+Below it will be described TCA details field by field. Domain model
+class must contain relative get/set functions.
+
+### <span id="anchor-71"></span>Shop
+
+#### <span id="anchor-72"></span>ctrl
+
+title: “Shop”
+
+label: name
+
+tstamp: tstamp,
+
+crdate: crdate,
+
+cruser\_id: cruser\_id,
+
+sortby: sorting,
+
+delete: deleted,
+
+enablecolumns:
+
+  - disabled: hidden,
+  - starttime: starttime,
+  - endtime: endtime,
+
+searchFields:
+
+  - name
+  - address
+  - postcode
+  - city
+  - state
+  - vat number
+  - tax id number
+  - sdi code
+
+iconfile: tx\_penguishop\_domain\_model\_shop.gif
+![](./media/Pictures/10000200000000400000004066702C1A564BF15D.gif)
+
+#### <span id="anchor-73"></span>types
+
+1.  
+
+<!-- end list -->
+
+  -   - \--div--;”General”
+        
+          - name
+          - address
+          - city
+          - postcode
+          - state
+          - country
+    
+      - \--div--;”Accounting”
+        
+          - vat number
+          - tax id number
+          - sdi code
+          - base currency
+    
+      - \--div--;”Email”
+        
+          - email sender address
+          - email sender name
+          - email signature
+    
+      - \--div--;”Terms and Privacy”
+        
+          - terms and conditions
+          - privacy policy
+    
+      - \--div--;”Logos”
+        
+          - default logo
+          - small logo
+          - large logo
+
+#### <span id="anchor-74"></span>columns
+
+  - hidden
+
+  - startime
+
+  - endtime
+
+  - name
+    
+      - label: “Name”
+      - type: input
+      - eval: trim
+
+  - address
+    
+      - label: “Address”
+      - type: input
+      - eval: trim
+
+  - city
+    
+      - label: “City”
+      - type: input
+      - eval: trim
+
+  - postcode
+    
+      - label: “Postal Code”
+      - type: input
+      - eval: trim
+
+  - state
+    
+      - label: “State / Region”
+      - type: input
+      - eval: trim
+
+  - country
+    
+      - label: “Country”
+      - type: select / selectSingle
+      - foreign\_table: tx\_penguishop\_domain\_model\_countries
+
+  - vat\_number
+    
+      - label: “VAT Numbet”
+      - type: input
+      - eval: trim
+
+  - tax\_id\_number
+    
+      - label: “Tax Identification Number”
+      - type: input
+      - eval: trim
+
+  - sdi\_code
+    
+      - label: “SDI Code”
+      - type: input
+      - eval: trim
+
+  - base\_currency
+    
+      - label: “Currency”
+      - type: select / selectSingle
+      - foreign\_table: tx\_penguishop\_domain\_model\_currencies
+
+  - email\_sender\_address
+    
+      - label: “Email Sender Address”
+      - type: input
+      - eval: trim
+
+  - email\_sender\_name
+    
+      - label: “Email Sender Name”
+      - type: input
+      - eval: trim
+
+  - email\_signature
+    
+      - label: “Email Signature”
+      - type: text
+      - enableRichtext: true
+      - eval: trim
+
+  - terms\_conditions
+    
+      - label: “Terms and Conditions Page”
+      - type: group / db
+      - allowed: pages
+      - maxitem: 1
+
+  - privacy\_policy
+    
+      - label: “Privacy Policy Page”
+      - type: group / db
+      - allowed: pages
+      - maxitem: 1
+
+  - default\_logo
+    
+      - label: “Default Logo”
+    
+      - config: ExtensionManagementUtility::getFileFieldTCAConfig()
+        
+          - maxitem: 1
+          - allowed extensions: gif,jpg,jpeg,tif,tiff,bmp,png,svg
+
+  - small\_logo
+    
+      - label: “Small Logo”
+    
+      - config: ExtensionManagementUtility::getFileFieldTCAConfig()
+        
+          - maxitem: 1
+          - allowed extensions: gif,jpg,jpeg,tif,tiff,bmp,png,svg
+
+  - large\_logo
+    
+      - label: “Large Logo”
+    
+      - config: ExtensionManagementUtility::getFileFieldTCAConfig()
+        
+          - maxitem: 1
+          - allowed extensions: gif,jpg,jpeg,tif,tiff,bmp,png,svg
+
+### Currency
+
+#### ctrl
+
+title: “Currency”
+
+label: shop
+
+label\_alt: currency
+
+tstamp: tstamp,
+
+crdate: crdate,
+
+cruser\_id: cruser\_id,
+
+sortby: sorting,
+
+delete: deleted,
+
+enablecolumns:
+
+  - disabled: hidden,
+  - starttime: starttime,
+  - endtime: endtime,
+
+searchFields:
+
+  - name
+  - address
+  - postcode
+  - city
+  - state
+  - vat number
+  - tax id number
+  - sdi code
+
+iconfile: tx\_penguishop\_domain\_model\_currency.gif
+![](./media/Pictures/100002000000004000000040075416A4847E544B.gif)
+
+## <span id="anchor-75"></span>Plugins
+
+## <span id="anchor-76"></span>Modules
+
+## <span id="anchor-77"></span>Static tables
